@@ -1,0 +1,15 @@
+#create image using a exisitng docker file  building with tag option of latest. Name will be php-symfony-git.
+docker build -t php-symfony-git:latest .
+
+#building container and attaching a volume
+
+#create volume
+docker volume create git-repo-vol
+
+#build container using run options are interactive, tag name and detached
+#mount volume for git repo code 
+#Naming container php-test using the php-symfony-git image created from prev step. 
+docker run -itd --volume git-repo-vol:/my_repo --name php-test -p 3000:80 php-symfony-git
+
+#Terminal command line for container. Using Bash shell
+docker exec -it php-test bash
