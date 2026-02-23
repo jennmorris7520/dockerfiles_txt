@@ -26,6 +26,11 @@ RUN apt install --assume-yes php8.4-mbstring
 RUN apt install --assume-yes php8.4-xml 
 RUN apt install --assume-yes php8.4-zip 
 
+#Setup git config global site repo.
+RUN git config --global user.email "jennmorris7520@gmail.com"
+RUN git config --global user.name "Jenn Morris"
+RUN git config --global init.defaultBranch main 
+
 RUN apt clean
 RUN rm -rf /var/lib/apt/lists/*
 
